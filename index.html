@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שיחת התאמה | אביאל עמירה</title>
+<meta name="description" content="שיחה של 15 דקות עם אביאל עמירה, בלי התחייבות: בודקים יחד אם ליווי אישי מתאים לכם, ומה הצעד הראשון.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="שיחת התאמה עם אביאל עמירה">
+<meta property="og:description" content="15 דקות, בלי התחייבות. בודקים יחד אם ליווי מתאים לכם.">
+<style>
+:root{--bg:#000;--fg:#fff;--soft:#d1d1d6;--mut:#a1a1a8;--line:#2a2a2e;--gold:#c9a35a;--goldA:#d4b06a;--goldB:#b8924a;--err:#ff8a80;--gut:max(22px,env(safe-area-inset-right));--gutL:max(22px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Hebrew","Segoe UI","Arial Hebrew",Arial,sans-serif;font-size:17px;line-height:1.55;min-height:100svh}
+::selection{background:var(--gold);color:#000}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+main{max-width:560px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) var(--gut) calc(56px + env(safe-area-inset-bottom)) var(--gutL)}
+.brand{font-weight:700;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.brand:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(34px,9.4vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin-top:22px;text-wrap:balance}
+.lead{color:var(--soft);margin-top:14px;max-width:36ch}
+.facts{list-style:none;margin-top:26px;display:grid;gap:10px;color:var(--soft)}
+.facts li{display:flex;gap:12px;align-items:baseline}
+.facts li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-3px)}
+form{margin-top:40px;display:grid;gap:34px}
+fieldset{border:0;min-width:0}
+legend{font-size:20px;font-weight:700;padding:0;margin-bottom:6px}
+legend small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--soft);transition:color .2s}
+.opt input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;border:1.5px solid #6e6e76;border-radius:50%;display:grid;place-items:center;margin:0;transition:border-color .2s}
+.opt input:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.opt input:checked{border-color:var(--gold)}
+.opt input:checked:after{transform:scale(1)}
+.opt:has(input:checked){color:var(--fg);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fields{display:grid;gap:22px}
+label.f{display:block;font-size:15px;color:var(--mut)}
+label.f input{display:block;width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--fg);font:inherit;font-size:20px;font-weight:600;padding:8px 0 10px;caret-color:var(--gold)}
+label.f input::placeholder{color:#7c7c84;font-weight:400}
+label.f input:focus{outline:0;border-bottom-color:var(--gold)}
+.gold{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;background:linear-gradient(180deg,var(--goldA),var(--goldB));color:#111;font-weight:700;font-size:18px;padding:17px 26px;border-radius:999px;transition:filter .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.gold:hover{filter:brightness(1.07)}
+.gold:active{transform:scale(.98)}
+.gold:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.err{color:var(--err);font-size:15px;min-height:1.4em}
+.fine{color:var(--mut);font-size:14px;max-width:46ch}
+.end{display:grid;gap:12px}
+#done h1{animation:rise .7s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vid{margin-top:30px;aspect-ratio:9/16;max-height:70svh;width:100%;max-width:340px;background:#0c0c0e;border-radius:18px;overflow:hidden}
+.vid iframe,.vid video{width:100%;height:100%;border:0;display:block}
+h2{font-size:20px;font-weight:700;margin-top:40px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.steps{list-style:none;counter-reset:s;margin-top:10px}
+.steps li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.steps li:before{content:counter(s);flex:none;width:1.4em;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
+.steps b{color:var(--fg)}
+.cta{margin-top:34px;display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">אביאל עמירה</div>
+
+  <section id="ask">
+    <h1>15 דקות, ונדע אם זה מתאים</h1>
+    <p class="lead">שיחת התאמה אישית איתי, בלי התחייבות . ארבע שאלות קצרות, ואני חוזר אליכם לקבוע שעה .</p>
+    <ul class="facts">
+      <li>אני מתאמן יחד איתכם במכון, לא עומד מהצד .</li>
+      <li>תפריט אישי ואפליקציה שעוקבת אחרי כל שבוע .</li>
+      <li>אם זה לא מתאים, אגיד לכם את זה בשיחה .</li>
+    </ul>
+
+    <form id="qf" novalidate>
+      <fieldset>
+        <legend>מה המטרה ?</legend>
+        <label class="opt"><input type="radio" name="goal" value="ירידה בשומן">ירידה בשומן</label>
+        <label class="opt"><input type="radio" name="goal" value="עלייה במסת שריר">עלייה במסת שריר</label>
+        <label class="opt"><input type="radio" name="goal" value="גם וגם">גם וגם</label>
+        <label class="opt"><input type="radio" name="goal" value="לחזור לכושר">לחזור לכושר אחרי הפסקה</label>
+      </fieldset>
+      <fieldset>
+        <legend>מתי רוצים להתחיל ?</legend>
+        <label class="opt"><input type="radio" name="when" value="השבוע">השבוע</label>
+        <label class="opt"><input type="radio" name="when" value="בחודש הקרוב">בחודש הקרוב</label>
+        <label class="opt"><input type="radio" name="when" value="רק בודקים">רק בודקים כרגע</label>
+      </fieldset>
+      <fieldset>
+        <legend>מה עצר אתכם עד עכשיו ?</legend>
+        <label class="opt"><input type="radio" name="block" value="מתחילים ונוטשים">מתחילים חזק ונוטשים אחרי כמה שבועות</label>
+        <label class="opt"><input type="radio" name="block" value="לא יודעים מה לאכול">לא ברור מה וכמה לאכול</label>
+        <label class="opt"><input type="radio" name="block" value="מתאמנים בלי תוצאות">מתאמנים, והתוצאות לא מגיעות</label>
+        <label class="opt"><input type="radio" name="block" value="אין זמן">אין זמן</label>
+      </fieldset>
+      <fieldset>
+        <legend>איך נוח לכם ?<small>המכון בראשון לציון</small></legend>
+        <label class="opt"><input type="radio" name="track" value="אימונים במכון">אימונים יחד איתי במכון</label>
+        <label class="opt"><input type="radio" name="track" value="ליווי מרחוק">ליווי מרחוק</label>
+        <label class="opt"><input type="radio" name="track" value="עוד לא יודעים">עוד לא יודעים</label>
+      </fieldset>
+
+      <div class="fields">
+        <div class="row">
+          <label class="f">שם פרטי<input name="first" autocomplete="given-name" required></label>
+          <label class="f">שם משפחה<input name="last" autocomplete="family-name" required></label>
+        </div>
+        <div class="row">
+          <label class="f">טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X" dir="ltr" style="text-align:right" required></label>
+          <label class="f">גיל<input name="age" type="text" inputmode="numeric" maxlength="2" required></label>
+        </div>
+        <label class="f">אינסטגרם, לא חובה<input name="ig" autocomplete="off" autocapitalize="off" dir="ltr" style="text-align:right" placeholder="@"></label>
+      </div>
+
+      <div class="end">
+        <p class="err" id="err" role="alert" aria-live="polite"></p>
+        <button class="gold" type="submit">לקבוע שיחת התאמה</button>
+        <p class="fine">הליווי מתחיל ב-600 ₪ לחודש . השיחה עצמה בחינם, והפרטים נשארים אצלי .</p>
+      </div>
+    </form>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="dh" tabindex="-1">קיבלתי, מדברים בקרוב</h1>
+    <p class="lead">אני חוזר אליכם בוואטסאפ לקבוע שעה . כדי לזרז, אפשר לכתוב לי כבר עכשיו .</p>
+    <div class="vid" id="vid" hidden></div>
+    <h2>ככה תיראה השיחה</h2>
+    <ol class="steps">
+      <li><span><b>איפה אתם היום .</b> משקל, אימונים, אוכל, ומה כבר ניסיתם .</span></li>
+      <li><span><b>לאן רוצים להגיע .</b> יעד אחד ברור, עם מספר ותאריך .</span></li>
+      <li><span><b>מה הדרך .</b> אני מסביר איך הליווי עובד, ואם הוא מתאים לכם .</span></li>
+    </ol>
+    <div class="cta">
+      <a class="gold" id="wa" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%9E%D7%99%D7%9C%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A9%D7%90%D7%9C%D7%95%D7%9F%20%D7%95%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94" target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a>
+      <p class="fine">כדאי להכין לשיחה : משקל נוכחי, כמה פעמים בשבוע אפשר להתאמן, ומה היעד .</p>
+    </div>
+  </section>
+</main>
+<script>
+const LEAD='https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec';
+const VIDEO=''; // קישור הטמעה של סרטון ההכנה (יוטיוב embed) כשיהיה
+const KEY='fit-call-v1';
+const $=s=>document.querySelector(s);
+const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const set=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+function showDone(focus){
+  $('#ask').hidden=true;$('#done').hidden=false;
+  if(VIDEO){const v=$('#vid');v.hidden=false;v.innerHTML='<iframe src="'+VIDEO+'" title="סרטון הכנה לשיחה" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}
+  if(focus){window.scrollTo(0,0);$('#dh').focus({preventScroll:true})}
+}
+if(get())showDone(false);
+$('#qf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target),v=k=>(fd.get(k)||'').toString().trim(),err=$('#err');
+  const names={goal:'מה המטרה',when:'מתי רוצים להתחיל',block:'מה עצר אתכם',track:'איך נוח לכם'};
+  for(const k in names){if(!v(k)){err.textContent='נשארה שאלה פתוחה : '+names[k]+' .';document.querySelector('[name='+k+']').focus();return}}
+  const f=v('first'),l=v('last'),a=v('age'),ig=v('ig').replace(/^@+/,'');
+  let p=v('phone').replace(/[^\d+]/g,'').replace(/^\+?972/,'0');
+  if(f.length<2||l.length<2){err.textContent='צריך שם פרטי ושם משפחה .';e.target.first.focus();return}
+  if(!/^05\d{8}$/.test(p)){err.textContent='מספר הטלפון לא נראה תקין . צריך 10 ספרות שמתחילות ב-05 .';e.target.phone.focus();return}
+  if(!/^\d{2}$/.test(a)||+a<16){err.textContent='צריך גיל במספרים, מגיל 16 .';e.target.age.focus();return}
+  err.textContent='';
+  const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: '+v('track');
+  try{fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({api:'lead',funnel:'fit-call',name:f+' '+l,phone:p,age:a,instagram:ig?'@'+ig:'',notes})}).catch(()=>{})}catch(x){}
+  set();showDone(true);
+});
+</script>
+</body>
+</html>
