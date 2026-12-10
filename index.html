@@ -162,7 +162,8 @@ $('#qf').addEventListener('submit',e=>{
   if(!/^05\d{8}$/.test(p)){err.textContent='מספר הטלפון לא נראה תקין . צריך 10 ספרות שמתחילות ב-05 .';e.target.phone.focus();return}
   if(!/^\d{2}$/.test(a)||+a<16){err.textContent='צריך גיל במספרים, מגיל 16 .';e.target.age.focus();return}
   err.textContent='';
-  const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: '+v('track');
+  const src=(new URLSearchParams(location.search).get('s')||(document.referrer.includes('instagram')?'אינסטגרם':'ישיר')).replace('site','אתר').replace(/^ig$/,'ביו אינסטגרם').replace(/^reel$/,'רילס').slice(0,30);
+  const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: '+v('track')+' | הגיע מ: '+src;
   try{fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({api:'lead',funnel:'fit-call',name:f+' '+l,phone:p,age:a,instagram:ig?'@'+ig:'',notes})}).catch(()=>{})}catch(x){}
   set();showDone(true);
 });
