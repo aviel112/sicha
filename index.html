@@ -150,7 +150,10 @@ function showDone(focus){
   if(VIDEO){const v=$('#vid');v.hidden=false;v.innerHTML='<iframe src="'+VIDEO+'" title="סרטון הכנה לשיחה" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}
   if(focus){window.scrollTo(0,0);$('#dh').focus({preventScroll:true})}
 }
+const H={};location.hash.slice(1).split('&').forEach(x=>{const i=x.indexOf('=');if(i>0)H[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))});
+if(H.g){try{localStorage.removeItem(KEY)}catch(e){}}
 if(get())showDone(false);
+(()=>{const f=$('#qf');if(!f)return;if(H.p&&/^05\d{8}$/.test(H.p)&&f.phone)f.phone.value=H.p;if(H.n&&f.first){const w=H.n.trim().split(/\s+/);f.first.value=w[0]||'';if(f.last&&w.length>1)f.last.value=w.slice(1).join(' ')}})();
 $('#qf').addEventListener('submit',e=>{
   e.preventDefault();
   const fd=new FormData(e.target),v=k=>(fd.get(k)||'').toString().trim(),err=$('#err');
@@ -162,9 +165,10 @@ $('#qf').addEventListener('submit',e=>{
   if(!/^05\d{8}$/.test(p)){err.textContent='מספר הטלפון לא נראה תקין . צריך 10 ספרות שמתחילות ב-05 .';e.target.phone.focus();return}
   if(!/^\d{2}$/.test(a)||+a<16){err.textContent='צריך גיל במספרים, מגיל 16 .';e.target.age.focus();return}
   err.textContent='';
-  const src=(new URLSearchParams(location.search).get('s')||(document.referrer.includes('instagram')?'אינסטגרם':'ישיר')).replace('site','אתר').replace(/^ig$/,'ביו אינסטגרם').replace(/^reel$/,'רילס').slice(0,30);
+  const src=(H.g?'מדריך '+H.g:'')||(new URLSearchParams(location.search).get('s')||(document.referrer.includes('instagram')?'אינסטגרם':'ישיר')).replace('site','אתר').replace(/^ig$/,'ביו אינסטגרם').replace(/^reel$/,'רילס').slice(0,30);
   const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: '+v('track')+' | הגיע מ: '+src;
   try{fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({api:'lead',funnel:'fit-call',name:f+' '+l,phone:p,age:a,instagram:ig?'@'+ig:'',notes})}).catch(()=>{})}catch(x){}
+  try{navigator.sendBeacon('https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',new Blob([JSON.stringify({ev:'call',vid:'c'+Math.random().toString(36).slice(2)+Date.now().toString(36),u:H.u||'',a:H.a||'',g:H.g||'',phone:p,name:f+' '+l,info:'מטרה: '+v('goal')+' · התחלה: '+v('when')+' · עצר: '+v('block')+' · מסלול: '+v('track')})],{type:'text/plain'}))}catch(x){}
   set();showDone(true);
 });
 </script>
