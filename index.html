@@ -67,9 +67,9 @@ h2:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gol
 
   <section id="ask">
     <h1>15 דקות, ונדע אם זה מתאים</h1>
-    <p class="lead">שיחת התאמה אישית איתי, בלי התחייבות . ארבע שאלות קצרות, ואני חוזר אליכם לקבוע שעה .</p>
+    <p class="lead">שיחת התאמה אישית איתי, בלי התחייבות . שלוש שאלות קצרות, ואני חוזר אליכם לקבוע שעה .</p>
     <ul class="facts">
-      <li>אני מתאמן יחד איתכם במכון, לא עומד מהצד .</li>
+      <li>ליווי אישי אונליין, מכל מקום ובכל מכון .</li>
       <li>תפריט אישי ואפליקציה שעוקבת אחרי כל שבוע .</li>
       <li>אם זה לא מתאים, אגיד לכם את זה בשיחה .</li>
     </ul>
@@ -94,12 +94,6 @@ h2:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gol
         <label class="opt"><input type="radio" name="block" value="לא יודעים מה לאכול">לא ברור מה וכמה לאכול</label>
         <label class="opt"><input type="radio" name="block" value="מתאמנים בלי תוצאות">מתאמנים, והתוצאות לא מגיעות</label>
         <label class="opt"><input type="radio" name="block" value="אין זמן">אין זמן</label>
-      </fieldset>
-      <fieldset>
-        <legend>איך נוח לכם ?<small>המכון בראשון לציון</small></legend>
-        <label class="opt"><input type="radio" name="track" value="אימונים במכון">אימונים יחד איתי במכון</label>
-        <label class="opt"><input type="radio" name="track" value="ליווי מרחוק">ליווי מרחוק</label>
-        <label class="opt"><input type="radio" name="track" value="עוד לא יודעים">עוד לא יודעים</label>
       </fieldset>
 
       <div class="fields">
@@ -157,7 +151,7 @@ if(get())showDone(false);
 $('#qf').addEventListener('submit',e=>{
   e.preventDefault();
   const fd=new FormData(e.target),v=k=>(fd.get(k)||'').toString().trim(),err=$('#err');
-  const names={goal:'מה המטרה',when:'מתי רוצים להתחיל',block:'מה עצר אתכם',track:'איך נוח לכם'};
+  const names={goal:'מה המטרה',when:'מתי רוצים להתחיל',block:'מה עצר אתכם'};
   for(const k in names){if(!v(k)){err.textContent='נשארה שאלה פתוחה : '+names[k]+' .';document.querySelector('[name='+k+']').focus();return}}
   const f=v('first'),l=v('last'),a=v('age'),ig=v('ig').replace(/^@+/,'');
   let p=v('phone').replace(/[^\d+]/g,'').replace(/^\+?972/,'0');
@@ -166,9 +160,9 @@ $('#qf').addEventListener('submit',e=>{
   if(!/^\d{2}$/.test(a)||+a<16){err.textContent='צריך גיל במספרים, מגיל 16 .';e.target.age.focus();return}
   err.textContent='';
   const src=(H.g?'מדריך '+H.g:'')||(new URLSearchParams(location.search).get('s')||(document.referrer.includes('instagram')?'אינסטגרם':'ישיר')).replace('site','אתר').replace(/^ig$/,'ביו אינסטגרם').replace(/^reel$/,'רילס').slice(0,30);
-  const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: '+v('track')+' | הגיע מ: '+src;
+  const notes='שיחת התאמה | מטרה: '+v('goal')+' | התחלה: '+v('when')+' | עצר: '+v('block')+' | מסלול: ליווי אונליין'+' | הגיע מ: '+src;
   try{fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({api:'lead',funnel:'fit-call',name:f+' '+l,phone:p,age:a,instagram:ig?'@'+ig:'',notes})}).catch(()=>{})}catch(x){}
-  try{navigator.sendBeacon('https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',new Blob([JSON.stringify({ev:'call',vid:'c'+Math.random().toString(36).slice(2)+Date.now().toString(36),u:H.u||'',a:H.a||'',g:H.g||'',phone:p,name:f+' '+l,info:'מטרה: '+v('goal')+' · התחלה: '+v('when')+' · עצר: '+v('block')+' · מסלול: '+v('track')})],{type:'text/plain'}))}catch(x){}
+  try{navigator.sendBeacon('https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',new Blob([JSON.stringify({ev:'call',vid:'c'+Math.random().toString(36).slice(2)+Date.now().toString(36),u:H.u||'',a:H.a||'',g:H.g||'',phone:p,name:f+' '+l,info:'מטרה: '+v('goal')+' · התחלה: '+v('when')+' · עצר: '+v('block')+' · מסלול: ליווי אונליין'})],{type:'text/plain'}))}catch(x){}
   set();showDone(true);
 });
 </script>
